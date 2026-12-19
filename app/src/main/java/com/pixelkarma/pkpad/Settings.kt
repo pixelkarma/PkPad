@@ -4,6 +4,8 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,7 +37,7 @@ private fun Amount(label: String, value: Int, range: IntRange, preview: Boolean 
 }
 
 @Composable
-fun Settings(m: PadModel) {
+fun Settings(m: PadModel, palette: Palette) {
     val o = m.settings
     val prefs = m.prefs
     var refresh by remember { mutableIntStateOf(0) }
@@ -51,7 +53,7 @@ fun Settings(m: PadModel) {
                 for (page in listOf(Page.Themes,Page.Constants,Page.Currency)) {
                     TextButton({m.page = page},Modifier.fillMaxWidth()) {
                         Text(page.name,Modifier.weight(1f),fontSize = 17.sp)
-                        Text("›")
+                        Icon(Icons.Filled.KeyboardArrowRight, null, Modifier.size(32.dp))
                     }
                 }
                 HorizontalDivider()
@@ -64,9 +66,8 @@ fun Settings(m: PadModel) {
                 Amount("Editor font size",remember(refresh){prefs.getInt("font",16)},12..24, preview = true) {
                     prefs.edit().putInt("font",it).apply(); refresh++
                 }
-                Amount("Result width (%)",remember(refresh){prefs.getInt("column",34)},24..55) {
-                    prefs.edit().putInt("column",it).apply(); refresh++
-                }
+                ResultWidthPreview(m, palette, remember(refresh) { prefs.getInt("font",16) },
+                    remember(refresh) { prefs.getBoolean("numbers",true) })
                 flag("Line numbers","numbers")
                 flag("Highlight current line","highlight")
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))

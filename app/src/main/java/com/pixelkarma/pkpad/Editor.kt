@@ -110,7 +110,7 @@ fun Editor(m: PadModel, p: Palette) {
     }
     Column(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onSizeChanged { viewport = it.height }) {
-            val results = maxWidth * (m.prefs.getInt("column",34) / 100f)
+            val results = maxWidth * (m.resultWidth / 100f)
             val minHeight = maxHeight
             val inputWidth = maxWidth - gutter - results - 1.dp
             val lines = m.note.lines

@@ -80,6 +80,9 @@ class Notes(context: Context) : SQLiteOpenHelper(context, "notes.db", null, 1) {
         if (c.moveToFirst()) Note(id,c.getString(0),decode(c.getString(1)),c.getLong(2)) else null
     }
 
+    fun hasNotes(): Boolean = readableDatabase.rawQuery("SELECT 1 FROM notes LIMIT 1", null)
+        .use { it.moveToFirst() }
+
     fun search(query: String): List<HistoryItem> {
         val sql = "SELECT id,title,heading,modified,result " +
             (if (query.isEmpty()) "FROM notes " else ",body FROM notes WHERE instr(searchable,?)>0 ") +

@@ -117,7 +117,8 @@ fun Pad(m: PadModel, p: Palette, select: (Palette) -> Unit) {
                     maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 20.sp)
             }
             if (history) {
-                TextButton({clear = true}) { Text("Clear all") }
+                val hasNotes by produceState(false, m.revision) { value = m.hasNotes() }
+                if (hasNotes) TextButton({clear = true}) { Text("Clear all") }
                 IconButton({ m.origin = Page.History; m.page = Page.Settings }) {
                     Icon(Icons.Filled.Settings, "Settings")
                 }
@@ -143,7 +144,7 @@ fun Pad(m: PadModel, p: Palette, select: (Palette) -> Unit) {
             Page.History -> History(m, ::export) { rename = it }
             Page.Themes -> ThemePicker(p,select)
             Page.Dictionary, Page.Guide -> ReferencePage(m)
-            else -> key(m.page) { Settings(m) }
+            else -> key(m.page) { Settings(m,p) }
         }
     }
 }

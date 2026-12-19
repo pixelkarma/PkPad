@@ -27,6 +27,14 @@ class PadModel(app: Application) : AndroidViewModel(app) {
     var note by mutableStateOf(Note(System.currentTimeMillis()))
     var field by mutableStateOf(TextFieldValue())
     var preferLetters by mutableStateOf(prefs.getBoolean("preferLetters",true))
+    var resultWidth by mutableIntStateOf(prefs.getInt("column",34))
+        private set
+    fun resizeResults(percent: Int) {
+        if (resultWidth == percent) return
+        resultWidth = percent
+        prefs.edit().putInt("column", percent).apply()
+    }
+
     var keyboardHaptics by mutableStateOf(prefs.getBoolean("keyboardHaptics",false))
     var keyboardMode by mutableStateOf(prefs.getString("keyboardMode","Standard")!!)
     var keypad by mutableStateOf(preferredKeypad())
@@ -90,6 +98,7 @@ class PadModel(app: Application) : AndroidViewModel(app) {
         revision++
     }
     suspend fun read(id: Long) = withContext(disk) { db.read(id) }
+    suspend fun hasNotes() = withContext(disk) { db.hasNotes() }
     suspend fun history() = withContext(disk) { db.search(query.trim()) }
     fun change(value: TextFieldValue) {
         if (value.text != field.text) {
