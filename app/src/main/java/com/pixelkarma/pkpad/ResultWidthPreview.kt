@@ -30,7 +30,6 @@ internal fun dragResults(percent: Float, deltaPx: Float, widthPx: Int): Float =
 fun ResultWidthPreview(m: PadModel, p: Palette, font: Int, numbers: Boolean) {
     val rows = listOf("500" to "500", "@1 * 0.7" to "350", "@2 - 30" to "320")
     Text("Result width", Modifier.padding(top = 10.dp))
-    Text("Drag the divider to resize the columns.", style = MaterialTheme.typography.bodySmall)
     BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 12.dp)
         .clip(MaterialTheme.shapes.medium).border(1.dp,p.ink.copy(.22f),MaterialTheme.shapes.medium)) {
         val widthPx = constraints.maxWidth

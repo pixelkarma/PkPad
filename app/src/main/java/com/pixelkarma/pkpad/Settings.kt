@@ -60,8 +60,6 @@ fun Settings(m: PadModel, palette: Palette) {
                 Amount("Decimal places",o.digits,0..20) { m.configure(o.copy(digits = it)) }
                 Toggle("Thousands separators",o.grouping) {m.configure(o.copy(grouping = it))}
                 Toggle("Angles in degrees",o.degrees) {m.configure(o.copy(degrees = it))}
-                Text("To update an existing note with these settings, open it and choose ⋮ → Recalculate.",
-                    style = MaterialTheme.typography.bodySmall)
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
                 Amount("Editor font size",remember(refresh){prefs.getInt("font",16)},12..24, preview = true) {
                     prefs.edit().putInt("font",it).apply(); refresh++
